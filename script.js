@@ -12,31 +12,44 @@ let todos = []
 
 const input = document.querySelector('input')
 const addButton = document.querySelector('.add-button')
-const toDoWrapper = document.createElement('div')
 const container = document.querySelector('.container')
+
+const toDoWrapper = document.createElement('div')
+
 let deleteAllButton = document.createElement('button')
-
-
-
 deleteAllButton.innerText = 'Delete All'
 deleteAllButton.classList.add('delete-button' ,'button')
 
 
 
-const todo = input.value
+
 
 addButton.addEventListener('click', () =>{
-    todos.push(input.value)
+const newId = todos.length + 1
+    todos.push({
+        id: newId,
+        todo: input.value
+})
+    toDoWrapper.innerHTML = '' //This step is essential so whenver you add todo it wouldn't repeat itself
     todos.forEach(el => {
     toDoWrapper.innerHTML += `<div class="flex-container">
-            <p>${input.value}</p>
+            <p>${el.todo}</p>
             <button class="button delete-button">Delete</button>
         </div>`
-    container.appendChild(toDoWrapper)
-    container.appendChild(deleteAllButton)
+    
 
+
+    container.appendChild(toDoWrapper)
+    
+    container.appendChild(deleteAllButton)
     input.value = ''
     })
+
+    
+
+    
+
+
 
 
 
@@ -52,6 +65,7 @@ addButton.addEventListener('click', () =>{
     deleteAllButton.addEventListener('click', ()=>{
     todos = []
     container.innerHTML = ``
+    input.value = ''
 }) 
 })
 
