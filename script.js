@@ -1,4 +1,4 @@
-//There is two things I have learned from this project:
+//There is fourth things I have learned from this project:
 // First you should clear the tods before you render them using:  toDoWrapper.innerHTML = ''
 
 // Second: document.querySelector('.button') select only the first button
@@ -12,6 +12,8 @@
 // What is the difference between localStorage & sessionStorage?
 // localStorage: 🔥 Saves data in the browser permanently (until user clears it)
 // sessionStorage: ❌ Data is lost when the tab is closed
+
+// Fourth: to delete something from the list use split array nmethod
 
 
 // Algorithms & Data Structure :--
