@@ -1,10 +1,14 @@
-//Read the code, fix the delete button issue
+//There is two things I have learned from this project:
+// First you should clear the tods before you render them
+// Second: document.querySelector('.button') select only the first button
+// So you better use querySelectorAll and loop over this new list
 
 
 // Algorithms & Data Structure :--
 //1/ Page show with input and add button
 // 2/ Once user write todo and click add button. To do is displayed with Delete button
-// 3/ Button in the very end is for deleting all 
+// 3/ If the user clicked delete button go and get the id of that to do and delete it
+// 4/ Button in the very end is for deleting all 
 
 
 
@@ -18,7 +22,7 @@ const toDoWrapper = document.createElement('div')
 
 let deleteAllButton = document.createElement('button')
 deleteAllButton.innerText = 'Delete All'
-deleteAllButton.classList.add('delete-button' ,'button')
+deleteAllButton.classList.add('delete-all-button' ,'button')
 
 
 
@@ -45,19 +49,20 @@ const newId = todos.length + 1
     input.value = ''
     })
 
-    
-
-    
-
-
-
 
 
     // Delete Button
-    const deleteButton = document.querySelector('.delete-button')
+    const deleteButton = document.querySelector('.delete-button') //wrong approach, you are selecting the first one only
+    const deleteButtons = document.querySelectorAll('.delete-button')
 
-    deleteButton.addEventListener('click', ()=>{
-        console.log('he')
+    
+        deleteButtons.forEach((btn, index) => {
+            btn.addEventListener('click' , () =>{
+                todos.splice(index, 1)
+                addButton.click() //rerender the text
+            })
+
+        })
     })
 
 
@@ -65,9 +70,10 @@ const newId = todos.length + 1
     deleteAllButton.addEventListener('click', ()=>{
     todos = []
     container.innerHTML = ``
+    toDoWrapper.innerHTML = ``
     input.value = ''
 }) 
-})
+
 
 
 
