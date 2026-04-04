@@ -9,7 +9,6 @@ A beginner-level Todo List project built with HTML, CSS, and JavaScript.
 - Add a new todo
 - Delete a single todo
 - Delete all todos
-- Todos are saved in **localStorage** so they persist after page reload
 - Simple, responsive UI
 
 ---
