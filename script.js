@@ -13,7 +13,7 @@
 // localStorage: 🔥 Saves data in the browser permanently (until user clears it)
 // sessionStorage: ❌ Data is lost when the tab is closed
 
-// Fourth: to delete something from the list use split array nmethod
+// Fourth: to delete something from the list use split array method
 
 
 // Algorithms & Data Structure :--
