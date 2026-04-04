@@ -1,7 +1,17 @@
 //There is two things I have learned from this project:
-// First you should clear the tods before you render them
+// First you should clear the tods before you render them using:  toDoWrapper.innerHTML = ''
+
 // Second: document.querySelector('.button') select only the first button
 // So you better use querySelectorAll and loop over this new list
+
+// Third: There is two places to save the Data if you don't want to use database
+// a: in Memory ❌ Data disappears on page refresh
+// b: in the browser using localStorgae 
+// c: in the browser using sessionStorage
+
+// What is the difference between localStorage & sessionStorage?
+// localStorage: 🔥 Saves data in the browser permanently (until user clears it)
+// sessionStorage: ❌ Data is lost when the tab is closed
 
 
 // Algorithms & Data Structure :--
